@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Danae's Exam Study Center 2026 🌟</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Fredoka:wght@500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --primary: #FF6B9D;
+            --secondary: #C44569;
+            --purple: #8B5FBF;
+            --blue: #4ECDC4;
+            --green: #95E1D3;
+            --yellow: #FFE66D;
+            --orange: #FF8C42;
+            --teal: #56CCF2;
+            --correct: #4ECDC4;
+            --incorrect: #FF6B6B;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFE5EC 50%, #E8F4F8 100%);
+            background-attachment: fixed;
+            color: #2D3436;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FF6B9D, #C44569, #8B5FBF);
+            color: white;
+            padding: 28px 20px;
+            border-radius: 22px;
+            text-align: center;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 35px rgba(196, 69, 105, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '✨';
+            position: absolute;
+            font-size: 55px;
+            opacity: 0.15;
+            top: 15px;
+            right: 25px;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.15; }
+            50% { transform: rotate(180deg) scale(1.3); opacity: 0.3; }
+        }
+        
+        .header h1 {
+            font-size: clamp(2em, 5.5vw, 3em);
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: clamp(1.05em, 3vw, 1.3em);
+            opacity: 0.95;
+        }
+        
+        .subject-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+        
+        .tab-btn {
+            padding: 12px 22px;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .tab-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: scale(1.08);
+        }
+        
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--blue), var(--green));
+        }
+        
+        .activity-card:active {
+            transform: scale(0.96);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+        }
+        
+        .activity-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            display: block;
+            animation: bounce 3s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .activity-title {
+            font-size: 1.4em;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .activity-desc {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.88);
+            z-index: 1000;
+            padding: 15px;
+            overflow-y: auto;
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 25px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 22px;
+            padding: 28px;
+            max-width: 950px;
+            width: 100%;
+            position: relative;
+            margin: 22px auto;
+            animation: slideIn 0.35s ease-out;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(60px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.6em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(255, 107, 157, 0.4);
+        }
+        
+        .close-btn:active {
+            transform: scale(0.88);
+        }
+        
+        .quiz-question {
+            background: linear-gradient(135deg, #FFE5EC, white);
+            padding: 24px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .quiz-question h3 {
+            color: #2D3436;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .quiz-option {
+            padding: 16px 20px;
+            background: white;
+            border: 3px solid #E5E5E5;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 1.05em;
+            text-align: left;
+        }
+        
+        .quiz-option:active {
+            transform: scale(0.97);
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--blue);
+            background: #F8FFFE;
+        }
+        
+        .quiz-option.correct {
+            background: var(--correct);
+            color: white;
+            border-color: var(--correct);
+            animation: pulse 0.6s;
+        }
+        
+        .quiz-option.incorrect {
+            background: var(--incorrect);
+            color: white;
+            border-color: var(--incorrect);
+            animation: shake 0.6s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 35px;
+            background: #E5E5E5;
+            border-radius: 18px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--green), var(--blue), var(--purple));
+            transition: width 0.6s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.95em;
+        }
+        
+        .score-display {
+            background: linear-gradient(135deg, var(--yellow), var(--orange));
+            color: #2D3436;
+            padding: 18px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin: 20px 0;
+            box-shadow: 0 6px 18px rgba(255, 140, 66, 0.35);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 5px 15px rgba(196, 69, 105, 0.35);
+            transition: all 0.2s;
+        }
+        
+        .btn:active {
+            transform: scale(0.94);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .flashcard {
+            background: linear-gradient(135deg, #FF6B9D, #C44569);
+            color: white;
+            padding: 38px;
+            border-radius: 20px;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            margin: 20px 0;
+            box-shadow: 0 12px 30px rgba(196, 69, 105, 0.35);
+            transition: all 0.3s ease;
+        }
+        
+        .flashcard:active {
+            transform: scale(0.97);
+        }
+        
+        .flashcard.flipped {
+            background: linear-gradient(135deg, #4ECDC4, #8B5FBF);
+        }
+        
+        .flashcard-label {
+            font-size: 0.9em;
+            opacity: 0.85;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+        
+        .flashcard-text {
+            font-size: 1.3em;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        
+        .study-notes {
+            background: linear-gradient(135deg, #FFFEF0, #FFF9E6);
+            border-left: 6px solid var(--yellow);
+            padding: 22px;
+            border-radius: 14px;
+            margin: 20px 0;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+        }
+        
+        .study-notes h3 {
+            color: var(--secondary);
+            margin-bottom: 16px;
+            font-size: 1.45em;
+            font-weight: 700;
+        }
+        
+        .study-notes ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .study-notes li {
+            padding: 10px 0;
+            padding-left: 32px;
+            position: relative;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            line-height: 1.6;
+        }
+        
+        .study-notes li:last-child {
+            border-bottom: none;
+        }
+        
+        .study-notes li::before {
+            content: '📌';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            font-size: 1.1em;
+        }
+        
+        .study-notes strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .study-notes em {
+            color: var(--secondary);
+            font-style: italic;
+        }
+        
+        .matching-game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .match-column-header {
+            text-align: center;
+            font-weight: 700;
+            color: var(--secondary);
+            padding: 10px;
+            background: linear-gradient(135deg, #E8F4F8, white);
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .match-item {
+            padding: 15px;
+            background: white;
+            border: 3px solid #E5E5E5;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.98em;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .match-item:active {
+            transform: scale(0.94);
+        }
+        
+        .match-item.selected {
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            color: white;
+            border-color: var(--purple);
+            transform: scale(1.05);
+        }
+        
+        .match-item.matched {
+            background: linear-gradient(135deg, #95E1D3, #4ECDC4);
+            color: white;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 7em;
+            z-index: 2000;
+            pointer-events: none;
+            animation: celebrate 1.1s ease-out forwards;
+        }
+        
+        @keyframes celebrate {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.4); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+        
+        .feedback-msg {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.25em;
+            font-weight: 700;
+            padding: 12px;
+            border-radius: 10px;
+        }
+        
+        .feedback-msg.correct {
+            color: var(--correct);
+            background: rgba(78, 205, 196, 0.1);
+        }
+        
+        .feedback-msg.incorrect {
+            color: var(--incorrect);
+            background: rgba(255, 107, 107, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .matching-game {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 22px;
+                margin: 15px;
+            }
+            
+            .flashcard {
+                padding: 30px;
+                min-height: 180px;
+            }
+            
+            .activity-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tab-btn {
+                padding: 10px 16px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>🌟 Danae's Exam Study Center 🌟</h1>
+            <p>Exam Week February 2026 - You've Got This! 💪✨</p>
+        </div>
+
+        <div class="subject-tabs">
+            <button class="tab-btn active" data-subject="spanish">🌎 Spanish</button>
+            <button class="tab-btn" data-subject="bible">✝️ Bible</button>
+            <button class="tab-btn" data-subject="music">🎵 Music</button>
+            <button class="tab-btn" data-subject="geography">🌍 Geography</button>
+            <button class="tab-btn" data-subject="math">➕ Math</button>
+        </div>
+
+        <div id="content-area"></div>
+    </div>
+
+    <div id="modal" class="modal"></div>
+
+    <script>
+        // ==================== DATA STRUCTURES ====================
+        
+        // SPANISH QUIZZES
+        const SPANISH_QUIZ = [
+            {q: "What does 'querer' mean?", options: ["to be", "to want", "to have", "to go"], correct: 1},
+            {q: "Which verb means 'to be' for permanent characteristics?", options: ["estar", "ser", "tener", "ir"], correct: 1},
+            {q: "Translate: ¿Dónde está Kingston?", options: ["Where is Kingston?", "What is Kingston?", "Who is Kingston?", "When is Kingston?"], correct: 0},
+            {q: "Complete: Yo _____ doce años (I am 12 years old)", options: ["soy", "estoy", "tengo", "quiero"], correct: 2},
+            {q: "Which verb means 'to study'?", options: ["estudiar", "bailar", "nadar", "cantar"], correct: 0},
+            {q: "What does 'leer' mean?", options: ["to write", "to speak", "to read", "to listen"], correct: 2},
+            {q: "Translate: Ella es doctora", options: ["She is a doctor", "He is a doctor", "They are doctors", "She has a doctor"], correct: 0},
+            {q: "Which means 'to swim'?", options: ["bailar", "nadar", "caminar", "correr"], correct: 1},
+            {q: "Complete: ¿_____ está La Habana? (Where is Havana?)", options: ["Qué", "Quién", "Dónde", "Cuándo"], correct: 2},
+            {q: "What is 'trabajar'?", options: ["to rest", "to work", "to play", "to eat"], correct: 1},
+            {q: "Which verb means 'to sing'?", options: ["hablar", "cantar", "gritar", "llorar"], correct: 1},
+            {q: "Translate: piloto", options: ["pilot", "doctor", "teacher", "singer"], correct: 0}
+        ];
+
+        const SPANISH_FLASHCARDS = [
+            {term: "querer", def: "to want - Yo quiero (I want)"},
+            {term: "ser", def: "to be (permanent) - used for characteristics, nationality, occupation"},
+            {term: "estar", def: "to be (temporary) - used for location, feelings, temporary states"},
+            {term: "tener", def: "to have - also used for age (Tengo 12 años = I am 12 years old)"},
+            {term: "estudiar", def: "to study"},
+            {term: "leer", def: "to read"},
+            {term: "bailar", def: "to dance"},
+            {term: "nadar", def: "to swim"},
+            {term: "trabajar", def: "to work"},
+            {term: "cantar", def: "to sing"},
+            {term: "hablar", def: "to speak/talk"},
+            {term: "caminar", def: "to walk"},
+            {term: "doctor/doctora", def: "doctor (masculine/feminine)"},
+            {term: "enfermero/enfermera", def: "nurse (masculine/feminine)"},
+            {term: "mecánico", def: "mechanic"},
+            {term: "piloto", def: "pilot"},
+            {term: "¿Dónde está...?", def: "Where is...?"},
+            {term: "¿Cómo te llamas?", def: "What is your name?"},
+            {term: "Me llamo...", def: "My name is..."}
+        ];
+
+        const SPANISH_MATCHING = [
+            {left: "querer", right: "to want"},
+            {left: "ser", right: "to be (permanent)"},
+            {left: "estar", right: "to be (location)"},
+            {left: "tener", right: "to have"},
+            {left: "estudiar", right: "to study"},
+            {left: "leer", right: "to read"},
+            {left: "bailar", right: "to dance"},
+            {left: "nadar", right: "to swim"}
+        ];
+
+        // BIBLE QUIZZES
+        const BIBLE_QUIZ = [
+            {q: "What does 'substitution' mean in the context of the Cross?", options: ["Jesus died for fun", "Jesus took the punishment we deserved", "Jesus was confused", "Jesus avoided death"], correct: 1},
+            {q: "What is 'atonement'?", options: ["Making right between God and humans through sacrifice", "A type of prayer", "A Bible story", "A church building"], correct: 0},
+            {q: "What does 'redemption' mean?", options: ["Being bought back from sin", "A discount", "A punishment", "A celebration"], correct: 0},
+            {q: "What is a 'covenant'?", options: ["A binding promise from God", "A type of building", "A prayer book", "A song"], correct: 0},
+            {q: "Genesis 3:15 is known as what?", options: ["The Ten Commandments", "The Treasure Verse (promise of the Seed)", "The Lord's Prayer", "The Beatitudes"], correct: 1},
+            {q: "What does 'obedience' mean?", options: ["Following God's will", "Disobeying rules", "Being confused", "Asking questions"], correct: 0},
+            {q: "What is 'discipleship'?", options: ["Following Jesus in word and deed", "Reading books", "Going to school", "Playing sports"], correct: 0},
+            {q: "What does 'grace' mean?", options: ["Unmerited favor from God", "Being graceful", "A dance move", "A name"], correct: 0},
+            {q: "In Luke 22:39-45, what does Jesus do in Gethsemane?", options: ["Sleeps peacefully", "Prays and shows submission", "Runs away", "Celebrates"], correct: 1},
+            {q: "What does John 3:16 teach?", options: ["God's love and salvation through Jesus", "How to pray", "The Ten Commandments", "Creation story"], correct: 0},
+            {q: "The torn temple curtain symbolizes what?", options: ["Direct access to God through Christ's sacrifice", "A torn cloth", "An accident", "Temple decoration"], correct: 0},
+            {q: "What is the Great Controversy about?", options: ["War vs. Love", "Good vs. Evil", "Day vs. Night", "Hot vs. Cold"], correct: 0}
+        ];
+
+        const BIBLE_FLASHCARDS = [
+            {term: "Substitution", def: "Jesus took the punishment we deserved by dying in our place so we can be forgiven"},
+            {term: "Atonement", def: "Reconciliation - making right between God and humans through sacrifice"},
+            {term: "Redemption", def: "Being bought back or rescued from captivity to sin"},
+            {term: "Sacrifice", def: "Offering given to atone for sin - Jesus is the ultimate sacrifice"},
+            {term: "Covenant", def: "God's binding promise (e.g., promise to humanity, Abrahamic covenant)"},
+            {term: "Obedience", def: "Following God's will - central to Jesus' life and example"},
+            {term: "Discipleship", def: "Following Jesus in word and deed - life-change response to the Gospel"},
+            {term: "Grace", def: "Unmerited favor - what God gives through Christ's death and resurrection"},
+            {term: "Genesis 3:15", def: "Treasure Verse - promise of the Seed who will bruise the serpent's head"},
+            {term: "Matthew 1:21", def: "Purpose of Jesus: He will save His people from their sins"},
+            {term: "Luke 22:39-45", def: "Gethsemane - Jesus' agony, prayer, submission"},
+            {term: "John 3:16", def: "God's love and salvation - key verse to memorize"},
+            {term: "Torn Temple Curtain", def: "Symbolizes God removing the barrier - direct access through Christ's sacrifice"},
+            {term: "Great Controversy", def: "War vs. Love - final victory over sin/Satan and God's self-giving grace"}
+        ];
+
+        const BIBLE_MATCHING = [
+            {left: "Substitution", right: "Jesus took our place"},
+            {left: "Atonement", right: "Making right with God"},
+            {left: "Redemption", right: "Rescued from sin"},
+            {left: "Covenant", right: "God's promise"},
+            {left: "Obedience", right: "Following God's will"},
+            {left: "Discipleship", right: "Following Jesus"},
+            {left: "Grace", right: "Unmerited favor"},
+            {left: "Genesis 3:15", right: "Treasure Verse"}
+        ];
+
+        // MUSIC QUIZZES
+        const MUSIC_QUIZ = [
+            {q: "What is a tied note?", options: ["A note with a dot", "Two notes of same pitch connected by curved line", "A very short note", "A loud note"], correct: 1},
+            {q: "What does a dot after a note do?", options: ["Makes it shorter", "Makes it one and a half times longer", "Changes the pitch", "Makes it louder"], correct: 1},
+            {q: "If a quarter note = 1 beat, a dotted quarter note = ?", options: ["1 beat", "1.5 beats", "2 beats", "0.5 beats"], correct: 1},
+            {q: "What is the purpose of a tie?", options: ["To connect different notes", "To hold note for combined value", "To make notes louder", "To change rhythm"], correct: 1},
+            {q: "How many beats is a half note?", options: ["1 beat", "2 beats", "3 beats", "4 beats"], correct: 1},
+            {q: "A whole note equals how many beats?", options: ["1 beat", "2 beats", "3 beats", "4 beats"], correct: 3},
+            {q: "Two quarter notes tied together = how many beats?", options: ["1 beat", "2 beats", "3 beats", "4 beats"], correct: 1},
+            {q: "What does 'duration' mean in music?", options: ["How loud", "How long a note lasts", "What pitch", "What instrument"], correct: 1},
+            {q: "A dotted half note = how many beats?", options: ["2 beats", "3 beats", "4 beats", "1.5 beats"], correct: 1},
+            {q: "What connects tied notes?", options: ["Straight line", "Curved line", "Dot", "Nothing"], correct: 1}
+        ];
+
+        const MUSIC_FLASHCARDS = [
+            {term: "Tied Notes", def: "Curved line connecting two notes of same pitch - hold for combined rhythmic value"},
+            {term: "Dotted Notes", def: "Note with dot after it - has 1.5 times the length of the note without dot"},
+            {term: "Whole Note", def: "Worth 4 beats"},
+            {term: "Half Note", def: "Worth 2 beats"},
+            {term: "Quarter Note", def: "Worth 1 beat"},
+            {term: "Eighth Note", def: "Worth 0.5 beats (half a beat)"},
+            {term: "Dotted Quarter", def: "Quarter note + dot = 1.5 beats"},
+            {term: "Dotted Half", def: "Half note + dot = 3 beats"},
+            {term: "Duration", def: "How long a note lasts"},
+            {term: "Tie Purpose", def: "Combines note values - treat as one longer note"}
+        ];
+
+        const MUSIC_MATCHING = [
+            {left: "Whole Note", right: "4 beats"},
+            {left: "Half Note", right: "2 beats"},
+            {left: "Quarter Note", right: "1 beat"},
+            {left: "Dotted Quarter", right: "1.5 beats"},
+            {left: "Dotted Half", right: "3 beats"},
+            {left: "Tie", right: "Curved line"},
+            {left: "Dot", right: "Adds half value"},
+            {left: "Duration", right: "Note length"}
+        ];
+
+        // GEOGRAPHY QUIZZES
+        const GEOGRAPHY_QUIZ = [
+            {q: "How many continents are there?", options: ["5", "6", "7", "8"], correct: 2},
+            {q: "Which is the largest continent?", options: ["Africa", "Asia", "North America", "Europe"], correct: 1},
+            {q: "Which ocean is the largest?", options: ["Atlantic", "Indian", "Pacific", "Arctic"], correct: 2},
+            {q: "What is the tallest mountain in the world?", options: ["K2", "Mount Everest", "Kilimanjaro", "Denali"], correct: 1},
+            {q: "Which is the largest desert?", options: ["Gobi", "Sahara", "Arabian", "Kalahari"], correct: 1},
+            {q: "What is the longest river in the world?", options: ["Amazon", "Nile", "Mississippi", "Yangtze"], correct: 1},
+            {q: "Which continent is also a country?", options: ["Europe", "Asia", "Australia", "Antarctica"], correct: 2},
+            {q: "Name the smallest continent", options: ["Europe", "Antarctica", "Australia", "South America"], correct: 2},
+            {q: "Which ocean is the smallest?", options: ["Arctic", "Indian", "Atlantic", "Pacific"], correct: 0},
+            {q: "The Andes mountains are in which continent?", options: ["Asia", "Africa", "South America", "Europe"], correct: 2},
+            {q: "The Amazon River is in which continent?", options: ["Africa", "Asia", "South America", "North America"], correct: 2},
+            {q: "What shows countries and borders?", options: ["Physical map", "Political map", "Climate map", "Road map"], correct: 1}
+        ];
+
+        const GEOGRAPHY_FLASHCARDS = [
+            {term: "7 Continents", def: "Asia, Africa, North America, South America, Europe, Antarctica, Australia"},
+            {term: "5 Oceans", def: "Pacific, Atlantic, Indian, Arctic, Southern"},
+            {term: "Largest Continent", def: "Asia - largest by land area and population"},
+            {term: "Smallest Continent", def: "Australia - smallest continent"},
+            {term: "Largest Ocean", def: "Pacific Ocean - largest and deepest"},
+            {term: "Smallest Ocean", def: "Arctic Ocean - smallest and shallowest"},
+            {term: "Mount Everest", def: "World's tallest mountain - in Himalayas (Asia)"},
+            {term: "Sahara Desert", def: "World's largest hot desert - in North Africa"},
+            {term: "Nile River", def: "World's longest river - flows through Africa"},
+            {term: "Amazon River", def: "Second longest, largest by water volume - in South America"},
+            {term: "Political Map", def: "Shows countries, borders, capitals, and cities"},
+            {term: "Physical Map", def: "Shows landforms like mountains, rivers, deserts"}
+        ];
+
+        const GEOGRAPHY_MATCHING = [
+            {left: "Asia", right: "Largest continent"},
+            {left: "Pacific", right: "Largest ocean"},
+            {left: "Mount Everest", right: "Tallest mountain"},
+            {left: "Sahara", right: "Largest desert"},
+            {left: "Nile", right: "Longest river"},
+            {left: "Australia", right: "Smallest continent"},
+            {left: "Arctic", right: "Smallest ocean"},
+            {left: "Political Map", right: "Shows borders"}
+        ];
+
+        // MATH/ALGEBRA QUIZZES
+        const MATH_QUIZ = [
+            {q: "What is an algebraic expression?", options: ["Has an equal sign", "Uses letters/symbols for numbers", "Only has numbers", "A type of equation"], correct: 1},
+            {q: "What is an equation?", options: ["Has an equal sign asking for solution", "No equal sign", "Only variables", "Only numbers"], correct: 0},
+            {q: "Solve: 2x + 7 = 11", options: ["x = 1", "x = 2", "x = 3", "x = 4"], correct: 1},
+            {q: "Solve: 5y = 10", options: ["y = 1", "y = 2", "y = 3", "y = 5"], correct: 1},
+            {q: "Solve: 4b = 40", options: ["b = 5", "b = 8", "b = 10", "b = 20"], correct: 2},
+            {q: "What is 2x + 4 when x = 3?", options: ["8", "10", "12", "14"], correct: 1},
+            {q: "Solve: c + 4 = 11", options: ["c = 5", "c = 6", "c = 7", "c = 8"], correct: 2},
+            {q: "Solve: 3e = 45", options: ["e = 12", "e = 13", "e = 14", "e = 15"], correct: 3},
+            {q: "In the equation 2x + 3 = 7, what is x?", options: ["x = 1", "x = 2", "x = 3", "x = 4"], correct: 1},
+            {q: "Substitute: If a = 7, what is a + 6?", options: ["11", "12", "13", "14"], correct: 2},
+            {q: "Substitute: If b = 10, what is 4(a + b) when a = 2?", options: ["40", "44", "48", "52"], correct: 2},
+            {q: "Solve: 9 + c = 31", options: ["c = 20", "c = 21", "c = 22", "c = 23"], correct: 2}
+        ];
+
+        const MATH_FLASHCARDS = [
+            {term: "Algebra", def: "Use of letters or symbols to represent numerical values"},
+            {term: "Expression", def: "Does NOT have an equal sign (e.g., 2x + 3)"},
+            {term: "Equation", def: "Asks for a solution and HAS an equal sign (e.g., 2x + 2 = 11)"},
+            {term: "Variable", def: "A letter that represents an unknown number (e.g., x, y, a, b)"},
+            {term: "Substitution", def: "Replacing variables with their values to find the answer"},
+            {term: "Solving Equations", def: "Finding the value of the variable that makes the equation true"},
+            {term: "Example: 2x + 7 = 11", def: "Subtract 7: 2x = 4, Divide by 2: x = 2"},
+            {term: "Example: 5y = 10", def: "Divide both sides by 5: y = 2"},
+            {term: "Addition Property", def: "Add same number to both sides of equation"},
+            {term: "Subtraction Property", def: "Subtract same number from both sides"},
+            {term: "Multiplication Property", def: "Multiply both sides by same number"},
+            {term: "Division Property", def: "Divide both sides by same number"}
+        ];
+
+        const MATH_MATCHING = [
+            {left: "Expression", right: "No equal sign"},
+            {left: "Equation", right: "Has equal sign"},
+            {left: "Variable", right: "Letter for number"},
+            {left: "Substitution", right: "Replace with value"},
+            {left: "2x = 6", right: "x = 3"},
+            {left: "y + 5 = 12", right: "y = 7"},
+            {left: "3a = 15", right: "a = 5"},
+            {left: "b - 4 = 6", right: "b = 10"}
+        ];
+
+        // ==================== APP STATE ====================
+        let currentSubject = 'spanish';
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            setupTabListeners();
+            renderSubjectContent('spanish');
+        });
+
+        function setupTabListeners() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentSubject = e.target.dataset.subject;
+                    renderSubjectContent(currentSubject);
+                });
+            });
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderSubjectContent(subject) {
+            const contentArea = document.getElementById('content-area');
+            const activities = [
+                {type: 'quiz', icon: '🎯', title: 'Quiz', desc: 'Test your knowledge!'},
+                {type: 'flashcards', icon: '🎴', title: 'Flashcards', desc: 'Study key concepts!'},
+                {type: 'matching', icon: '🎮', title: 'Matching Game', desc: 'Match terms!'},
+                {type: 'notes', icon: '📝', title: 'Study Notes', desc: 'Quick review!'}
+            ];
+            
+            contentArea.innerHTML = `
+                <div class="activity-grid">
+                    ${activities.map(activity => `
+                        <div class="activity-card" onclick="openActivity('${subject}', '${activity.type}')">
+                            <span class="activity-icon">${activity.icon}</span>
+                            <h3 class="activity-title">${activity.title}</h3>
+                            <p class="activity-desc">${activity.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function openActivity(subject, type) {
+            const modal = document.getElementById('modal');
+            modal.className = 'modal show';
+            
+            let content = '';
+            if (type === 'quiz') content = '<div>Loading quiz...</div>';
+            else if (type === 'flashcards') content = '<div>Loading flashcards...</div>';
+            else if (type === 'matching') content = '<div>Loading game...</div>';
+            else if (type === 'notes') content = createNotes(subject);
+            
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <button class="close-btn" onclick="closeModal()">×</button>
+                    ${content}
+                </div>
+            `;
+
+            if (type === 'quiz') setTimeout(() => createQuiz(subject), 0);
+            else if (type === 'flashcards') setTimeout(() => createFlashcards(subject), 0);
+            else if (type === 'matching') setTimeout(() => createMatching(subject), 0);
+        }
+
+        function closeModal() {
+            document.getElementById('modal').className = 'modal';
+        }
+
+        function showCelebration(emoji = '🎉') {
+            const el = document.createElement('div');
+            el.className = 'celebration';
+            el.textContent = emoji;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1100);
+        }
+
+        // ==================== QUIZ CREATOR ====================
+        function createQuiz(subject) {
+            let questions = [];
+            if (subject === 'spanish') questions = SPANISH_QUIZ;
+            else if (subject === 'bible') questions = BIBLE_QUIZ;
+            else if (subject === 'music') questions = MUSIC_QUIZ;
+            else if (subject === 'geography') questions = GEOGRAPHY_QUIZ;
+            else if (subject === 'math') questions = MATH_QUIZ;
+
+            let currentQ = 0;
+            let score = 0;
+            let answered = false;
+
+            function renderQuestion() {
+                const q = questions[currentQ];
+                return `
+                    <h2 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.8em; text-align: center;">📝 Quiz Time!</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(currentQ/questions.length)*100}%">
+                            Question ${currentQ + 1}/${questions.length}
+                        </div>
+                    </div>
+                    <div class="score-display">Score: ${score}/${questions.length}</div>
+                    <div class="quiz-question">
+                        <h3>${q.q}</h3>
+                        <div class="quiz-options">
+                            ${q.options.map((opt, i) => `
+                                <div class="quiz-option" data-index="${i}">${opt}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div id="feedback"></div>
+                `;
+            }
+
+            const modal = document.querySelector('.modal-content');
+            modal.innerHTML = `
+                <button class="close-btn" onclick="closeModal()">×</button>
+                ${renderQuestion()}
+            `;
+
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', function handleClick() {
+                    if (answered) return;
+                    answered = true;
+
+                    const selected = parseInt(this.dataset.index);
+                    const correct = questions[currentQ].correct;
+
+                    this.classList.add(selected === correct ? 'correct' : 'incorrect');
+                    document.querySelectorAll('.quiz-option')[correct].classList.add('correct');
+
+                    const feedback = document.getElementById('feedback');
+                    if (selected === correct) {
+                        score++;
+                        showCelebration('⭐');
+                        feedback.innerHTML = '<div class="feedback-msg correct">✅ Excellent! Correct!</div>';
+                    } else {
+                        feedback.innerHTML = '<div class="feedback-msg incorrect">❌ Not quite! Keep studying!</div>';
+                    }
+
+                    setTimeout(() => {
+                        currentQ++;
+                        answered = false;
+                        if (currentQ < questions.length) {
+                            modal.innerHTML = `
+                                <button class="close-btn" onclick="closeModal()">×</button>
+                                ${renderQuestion()}
+                            `;
+                            document.querySelectorAll('.quiz-option').forEach(opt => {
+                                opt.addEventListener('click', handleClick);
+                            });
+                        } else {
+                            const percentage = (score/questions.length)*100;
+                            let message = percentage >= 90 ? "🌟 OUTSTANDING! You're totally ready!" :
+                                        percentage >= 80 ? "💪 Great job! Almost perfect!" :
+                                        percentage >= 70 ? "👍 Good work! Keep reviewing!" :
+                                        percentage >= 60 ? "📚 Not bad! Study more!" :
+                                        "💪 Keep practicing! You'll get there!";
+                            
+                            modal.innerHTML = `
+                                <button class="close-btn" onclick="closeModal()">×</button>
+                                <div style="text-align: center; padding: 35px;">
+                                    <h2 style="color: var(--secondary); font-size: 2.4em; margin-bottom: 25px;">Quiz Complete!</h2>
+                                    <div class="score-display" style="font-size: 2.2em; margin: 25px 0;">
+                                        ${score}/${questions.length}
+                                    </div>
+                                    <p style="font-size: 2em; margin: 20px 0; font-weight: 700; color: var(--primary);">${percentage.toFixed(0)}%</p>
+                                    <p style="font-size: 1.4em; color: var(--secondary); margin: 20px 0;">${message}</p>
+                                    <button class="btn" onclick="openActivity('${subject}', 'quiz')">Try Again</button>
+                                    <button class="btn" onclick="closeModal()">Close</button>
+                                </div>
+                            `;
+                            if (percentage >= 80) showCelebration('🎊');
+                        }
+                    }, 2200);
+                });
+            });
+        }
+
+        // ==================== FLASHCARDS CREATOR ====================
+        function createFlashcards(subject) {
+            let cards = [];
+            if (subject === 'spanish') cards = SPANISH_FLASHCARDS;
+            else if (subject === 'bible') cards = BIBLE_FLASHCARDS;
+            else if (subject === 'music') cards = MUSIC_FLASHCARDS;
+            else if (subject === 'geography') cards = GEOGRAPHY_FLASHCARDS;
+            else if (subject === 'math') cards = MATH_FLASHCARDS;
+
+            let currentCard = 0;
+            let showingTerm = true;
+
+            function renderCard() {
+                const card = cards[currentCard];
+                return `
+                    <h2 style="color: var(--secondary); margin-bottom: 20px; text-align: center; font-size: 1.8em;">🎴 Flashcards</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${((currentCard + 1)/cards.length)*100}%">
+                            Card ${currentCard + 1} / ${cards.length}
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin: 15px 0; color: #666; font-size: 1.05em;">👆 Tap card to flip</p>
+                    <div class="flashcard ${!showingTerm ? 'flipped' : ''}" id="flashcard">
+                        <div>
+                            <div class="flashcard-label">
+                                ${showingTerm ? 'TERM' : 'DEFINITION'}
+                            </div>
+                            <div class="flashcard-text">
+                                ${showingTerm ? card.term : card.def}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 25px;">
+                        <button class="btn" id="prevBtn" ${currentCard === 0 ? 'disabled' : ''}>← Previous</button>
+                        <button class="btn" id="nextBtn" ${currentCard === cards.length - 1 ? 'disabled' : ''}>Next →</button>
+                    </div>
+                `;
+            }
+
+            const modal = document.querySelector('.modal-content');
+            modal.innerHTML = `
+                <button class="close-btn" onclick="closeModal()">×</button>
+                ${renderCard()}
+            `;
+
+            function setupListeners() {
+                document.getElementById('flashcard').addEventListener('click', () => {
+                    showingTerm = !showingTerm;
+                    modal.innerHTML = `
+                        <button class="close-btn" onclick="closeModal()">×</button>
+                        ${renderCard()}
+                    `;
+                    setupListeners();
+                });
+
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        if (currentCard > 0) {
+                            currentCard--;
+                            showingTerm = true;
+                            modal.innerHTML = `
+                                <button class="close-btn" onclick="closeModal()">×</button>
+                                ${renderCard()}
+                            `;
+                            setupListeners();
+                        }
+                    });
+                }
+
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => {
+                        if (currentCard < cards.length - 1) {
+                            currentCard++;
+                            showingTerm = true;
+                            modal.innerHTML = `
+                                <button class="close-btn" onclick="closeModal()">×</button>
+                                ${renderCard()}
+                            `;
+                            setupListeners();
+                        }
+                    });
+                }
+            }
+
+            setupListeners();
+        }
+
+        // ==================== MATCHING GAME CREATOR ====================
+        function createMatching(subject) {
+            let pairs = [];
+            if (subject === 'spanish') pairs = SPANISH_MATCHING;
+            else if (subject === 'bible') pairs = BIBLE_MATCHING;
+            else if (subject === 'music') pairs = MUSIC_MATCHING;
+            else if (subject === 'geography') pairs = GEOGRAPHY_MATCHING;
+            else if (subject === 'math') pairs = MATH_MATCHING;
+
+            let leftSelected = null;
+            let rightSelected = null;
+            let matched = 0;
+            let rightColumn = [...pairs.map(p => p.right)].sort(() => Math.random() - 0.5);
+
+            function render() {
+                return `
+                    <h2 style="color: var(--secondary); margin-bottom: 20px; text-align: center; font-size: 1.8em;">🎮 Matching Game</h2>
+                    <p style="text-align: center; margin-bottom: 20px; font-size: 1.1em; color: #666;">Match each item from the left with the correct answer on the right!</p>
+                    <div class="score-display">Matched: ${matched}/${pairs.length}</div>
+                    <div class="matching-game">
+                        <div class="match-column">
+                            <div class="match-column-header">Terms</div>
+                            ${pairs.map((p, i) => `
+                                <div class="match-item" data-index="${i}">${p.left}</div>
+                            `).join('')}
+                        </div>
+                        <div class="match-column">
+                            <div class="match-column-header">Definitions</div>
+                            ${rightColumn.map((item, i) => `
+                                <div class="match-item" data-value="${item}">${item}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const modal = document.querySelector('.modal-content');
+            modal.innerHTML = `
+                <button class="close-btn" onclick="closeModal()">×</button>
+                ${render()}
+            `;
+
+            function setupListeners() {
+                document.querySelectorAll('#modal .match-column:first-of-type .match-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        document.querySelectorAll('#modal .match-column:first-of-type .match-item').forEach(i => i.classList.remove('selected'));
+                        this.classList.add('selected');
+                        leftSelected = parseInt(this.dataset.index);
+                        checkMatch();
+                    });
+                });
+
+                document.querySelectorAll('#modal .match-column:last-of-type .match-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        document.querySelectorAll('#modal .match-column:last-of-type .match-item').forEach(i => i.classList.remove('selected'));
+                        this.classList.add('selected');
+                        rightSelected = this.dataset.value;
+                        checkMatch();
+                    });
+                });
+            }
+
+            function checkMatch() {
+                if (leftSelected !== null && rightSelected !== null) {
+                    const leftItem = pairs[leftSelected];
+                    if (leftItem.right === rightSelected) {
+                        showCelebration('✨');
+                        matched++;
+                        
+                        const leftItems = document.querySelectorAll('#modal .match-column:first-of-type .match-item');
+                        const rightItems = document.querySelectorAll('#modal .match-column:last-of-type .match-item');
+                        
+                        leftItems[leftSelected].classList.add('matched');
+                        rightItems.forEach(item => {
+                            if (item.dataset.value === rightSelected) {
+                                item.classList.add('matched');
+                            }
+                        });
+
+                        if (matched === pairs.length) {
+                            setTimeout(() => {
+                                modal.innerHTML = `
+                                    <button class="close-btn" onclick="closeModal()">×</button>
+                                    <div style="text-align: center; padding: 40px;">
+                                        <h2 style="color: var(--secondary); font-size: 2.5em; margin-bottom: 20px;">🎉 Perfect Match!</h2>
+                                        <p style="font-size: 1.6em; margin: 30px 0; color: var(--primary); font-weight: 700;">
+                                            You matched all ${pairs.length} pairs correctly!
+                                        </p>
+                                        <p style="font-size: 1.3em; color: var(--secondary);">Great job! You really know your stuff! 🌟</p>
+                                        <button class="btn" onclick="openActivity('${subject}', 'matching')">Play Again</button>
+                                        <button class="btn" onclick="closeModal()">Close</button>
+                                    </div>
+                                `;
+                                showCelebration('🎊');
+                            }, 600);
+                        } else {
+                            modal.innerHTML = `
+                                <button class="close-btn" onclick="closeModal()">×</button>
+                                ${render()}
+                            `;
+                            setupListeners();
+                        }
+                    }
+                    
+                    leftSelected = null;
+                    rightSelected = null;
+                    setTimeout(() => {
+                        document.querySelectorAll('#modal .match-item').forEach(item => {
+                            if (!item.classList.contains('matched')) {
+                                item.classList.remove('selected');
+                            }
+                        });
+                    }, 350);
+                }
+            }
+
+            setupListeners();
+        }
+
+        // ==================== NOTES CREATOR ====================
+        function createNotes(subject) {
+            const notes = {
+                spanish: `
+                    <h2 style="color: var(--secondary); margin-bottom: 25px; font-size: 1.9em; text-align: center;">📖 Spanish Study Guide</h2>
+                    
+                    <div class="study-notes">
+                        <h3>🗣️ Essential Verbs for the Test</h3>
+                        <ul>
+                            <li><strong>querer</strong> - to want (Yo quiero = I want)</li>
+                            <li><strong>ser</strong> - to be (permanent characteristics, nationality, occupation)</li>
+                            <li><strong>estar</strong> - to be (temporary states, location, feelings)</li>
+                            <li><strong>tener</strong> - to have (also for age: Tengo 12 años = I am 12 years old)</li>
+                            <li><strong>estudiar</strong> - to study</li>
+                            <li><strong>leer</strong> - to read</li>
+                            <li><strong>bailar</strong> - to dance</li>
+                            <li><strong>nadar</strong> - to swim</li>
+                            <li><strong>trabajar</strong> - to work</li>
+                            <li><strong>cantar</strong> - to sing</li>
+                            <li><strong>hablar</strong> - to speak/talk</li>
+                            <li><strong>caminar</strong> - to walk</li>
+                            <li><strong>comprar</strong> - to buy</li>
+                            <li><strong>lavar</strong> - to wash</li>
+                            <li><strong>limpiar</strong> - to clean</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>💼 Occupations (Vocabulario)</h3>
+                        <ul>
+                            <li><strong>doctor/doctora</strong> - doctor (masculine/feminine)</li>
+                            <li><strong>enfermero/enfermera</strong> - nurse</li>
+                            <li><strong>mecánico</strong> - mechanic</li>
+                            <li><strong>cantante</strong> - singer</li>
+                            <li><strong>piloto</strong> - pilot</li>
+                            <li><strong>secretaria</strong> - secretary</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>❓ Key Questions - Short Answers</h3>
+                        <ul>
+                            <li><strong>¿Dónde está Kingston?</strong> - Where is Kingston?</li>
+                            <li><strong>¿Dónde está La Habana?</strong> - Where is Havana?</li>
+                            <li><strong>¿Dónde está Caracas?</strong> - Where is Caracas?</li>
+                            <li><strong>¿Dónde está Bogota?</strong> - Where is Bogota?</li>
+                            <li><strong>¿Dónde está Miami?</strong> - Where is Miami?</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes" style="background: linear-gradient(135deg, #FFE5EC, white);">
+                        <h3>💡 What to Write for Short Answers</h3>
+                        <ul>
+                            <li>1. His or her <strong>name</strong></li>
+                            <li>2. Where he or she <strong>lives</strong></li>
+                            <li>3. His or her <strong>nationality</strong></li>
+                            <li>4. What he or she <strong>wants to do</strong></li>
+                            <li>5. What he or she <strong>wants to eat</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes" style="background: linear-gradient(135deg, #E8F4F8, white);">
+                        <h3>⭐ Remember!</h3>
+                        <ul>
+                            <li><em>ser</em> = permanent things (nationality, occupation, characteristics)</li>
+                            <li><em>estar</em> = location and temporary feelings</li>
+                            <li><em>tener</em> = to have, and for saying your age!</li>
+                            <li>-ar verbs are the most common type you're learning</li>
+                        </ul>
+                    </div>
+                `,
+                bible: `
+                    <h2 style="color: var(--secondary); margin-bottom: 25px; font-size: 1.9em; text-align: center;">✝️ Bible Study Guide: The Cross</h2>
+                    
+                    <div class="study-notes">
+                        <h3>🎯 Core Big Ideas</h3>
+                        <ul>
+                            <li><strong>The cross is pivotal:</strong> Jesus' death and resurrection win the war against sin and provide salvation</li>
+                            <li><strong>Substitution:</strong> Jesus died in our place, bearing the penalty of sin so believers can be forgiven</li>
+                            <li><strong>Atonement:</strong> The cross restores relationship between God and humanity</li>
+                            <li><strong>War story & Love story:</strong> Final victory over sin/Satan AND God's self-giving grace</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>📖 Essential Bible Passages (MEMORIZE!)</h3>
+                        <ul>
+                            <li><strong>Genesis 3:15</strong> - Treasure Verse: promise of the Seed who will bruise serpent's head</li>
+                            <li><strong>Matthew 1:21</strong> - Purpose of Jesus: "He will save His people from their sins"</li>
+                            <li><strong>Luke 22:39-45</strong> - Gethsemane: Jesus' agony, prayer, submission to Father</li>
+                            <li><strong>Mark 14:32-42</strong> - Also Gethsemane account</li>
+                            <li><strong>John 3:16</strong> - God's love and salvation (know meaning, uses Genesis 3:15)</li>
+                            <li><strong>Psalm 22 and Isaiah 53</strong> - Messianic suffering prophecies fulfilled</li>
+                            <li><strong>Romans 5:8; 10:9-10</strong> - Salvation and testimony verses</li>
+                            <li><strong>Ephesians 3:14-21; 6:10-20</strong> - Love story and armor of God</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>📚 Key Vocabulary</h3>
+                        <ul>
+                            <li><strong>Substitution:</strong> Jesus took the punishment we deserved</li>
+                            <li><strong>Atonement:</strong> Reconciliation between God and humans through sacrifice</li>
+                            <li><strong>Redemption:</strong> Being bought back/rescued from captivity to sin</li>
+                            <li><strong>Sacrifice:</strong> Offering to atone for sin; Jesus is ultimate sacrifice</li>
+                            <li><strong>Covenant:</strong> God's binding promise (to humanity, Abrahamic covenant)</li>
+                            <li><strong>Obedience:</strong> Following God's will; central to Jesus' life</li>
+                            <li><strong>Discipleship:</strong> Following Jesus in word and deed; life-change response to Gospel</li>
+                            <li><strong>Grace:</strong> Unmerited favor; what God gives through Christ's death/resurrection</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🎓 Test Prep Tasks</h3>
+                        <ul>
+                            <li>✅ <strong>Memorize Genesis 3:15 (NKJV)</strong> - fill-in-blank on test</li>
+                            <li>✅ <strong>Re-read Luke 22:39-45 and Mark 14:32-42</strong> - identify 2-3 phrases that stand out</li>
+                            <li>✅ <strong>Review sequence:</strong> Last Supper → Gethsemane → Arrest → Trials → Scourging → Crucifixion → Death → Burial → Resurrection</li>
+                            <li>✅ <strong>Name 3 OT texts</strong> about Messiah (Micah 5:2-Bethlehem, Psalm 22-pierced hands/feet, Isaiah 53-suffering servant)</li>
+                            <li>✅ <strong>Describe substitution, atonement</strong> in 1-3 sentences each</li>
+                            <li>✅ <strong>Review Ephesians 6:10-20</strong> - name 3 armor pieces and spiritual meaning</li>
+                            <li>✅ <strong>Prepare 1-2 paragraph response:</strong> how cross affects daily choices OR how to explain hope to skeptical friend</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes" style="background: linear-gradient(135deg, #FFE5EC, white);">
+                        <h3>💡 True/False Tips</h3>
+                        <ul>
+                            <li>Watch for <em>absolute language</em> ("always," "never," "impossible") - often FALSE</li>
+                            <li>Know: Pilate tried to avoid condemning Jesus but authorized crucifixion under pressure</li>
+                            <li>Know: Gethsemane shows Jesus was anguished BUT submitted to Father's will</li>
+                        </ul>
+                    </div>
+                `,
+                music: `
+                    <h2 style="color: var(--secondary); margin-bottom: 25px; font-size: 1.9em; text-align: center;">🎵 Music Theory: Ties & Dotted Notes</h2>
+                    
+                    <div class="study-notes">
+                        <h3>🎼 Tied Notes</h3>
+                        <ul>
+                            <li><strong>What is a tie?</strong> A curved line connecting the heads of two notes of the same pitch</li>
+                            <li><strong>What does it mean?</strong> Hold the note for the combined rhythmic value of both notes</li>
+                            <li><strong>Example:</strong> Two quarter notes tied = hold for 2 beats total (as if one longer note)</li>
+                            <li><strong>Key point:</strong> The tie treats two notes as if they were ONE longer note</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🎶 Dotted Notes</h3>
+                        <ul>
+                            <li><strong>What is a dotted note?</strong> A note with a dot written after it</li>
+                            <li><strong>What does it mean?</strong> Has one and a half times (1.5×) the length of same note without dot</li>
+                            <li><strong>The dot adds:</strong> Half of the note's original value to itself</li>
+                            <li><strong>Examples:</strong></li>
+                            <li>• Dotted quarter note = 1 + 0.5 = <strong>1.5 beats</strong></li>
+                            <li>• Dotted half note = 2 + 1 = <strong>3 beats</strong></li>
+                            <li>• Dotted whole note = 4 + 2 = <strong>6 beats</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>📊 Note Values Chart</h3>
+                        <ul>
+                            <li><strong>Whole Note:</strong> 4 beats</li>
+                            <li><strong>Half Note:</strong> 2 beats</li>
+                            <li><strong>Quarter Note:</strong> 1 beat</li>
+                            <li><strong>Eighth Note:</strong> 0.5 beats (half a beat)</li>
+                            <li><strong>Dotted Whole:</strong> 6 beats</li>
+                            <li><strong>Dotted Half:</strong> 3 beats</li>
+                            <li><strong>Dotted Quarter:</strong> 1.5 beats</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🎹 Duration</h3>
+                        <ul>
+                            <li><strong>Duration</strong> means how long a note lasts (in beats)</li>
+                            <li>Both <em>ties</em> and <em>dots</em> affect the duration of notes</li>
+                            <li>Understanding duration helps you read and play rhythm correctly</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes" style="background: linear-gradient(135deg, #E8F4F8, white);">
+                        <h3>💡 Remember for the Test!</h3>
+                        <ul>
+                            <li>A <strong>TIE</strong> = curved line connecting same-pitch notes</li>
+                            <li>A <strong>DOT</strong> = adds half the note's value</li>
+                            <li>Two quarter notes tied together = <strong>2 beats</strong></li>
+                            <li>Dotted quarter note = <strong>1.5 beats</strong></li>
+                            <li>Dotted half note = <strong>3 beats</strong></li>
+                        </ul>
+                    </div>
+                `,
+                geography: `
+                    <h2 style="color: var(--secondary); margin-bottom: 25px; font-size: 1.9em; text-align: center;">🌍 Geography Study Guide</h2>
+                    
+                    <div class="study-notes">
+                        <h3>🌏 The 7 Continents</h3>
+                        <ul>
+                            <li><strong>1. Asia</strong> - LARGEST continent (land area & population)</li>
+                            <li><strong>2. Africa</strong> - Second largest continent</li>
+                            <li><strong>3. North America</strong> - Includes USA, Canada, Mexico, Caribbean</li>
+                            <li><strong>4. South America</strong> - Includes Brazil, Argentina, Amazon Rainforest</li>
+                            <li><strong>5. Europe</strong> - Many countries in small area</li>
+                            <li><strong>6. Australia</strong> - SMALLEST continent (also a country!)</li>
+                            <li><strong>7. Antarctica</strong> - Coldest continent, covered in ice</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🌊 The 5 Oceans</h3>
+                        <ul>
+                            <li><strong>Pacific Ocean</strong> - LARGEST and deepest ocean</li>
+                            <li><strong>Atlantic Ocean</strong> - Second largest, between Americas and Europe/Africa</li>
+                            <li><strong>Indian Ocean</strong> - Third largest, south of Asia</li>
+                            <li><strong>Arctic Ocean</strong> - SMALLEST ocean, around North Pole</li>
+                            <li><strong>Southern Ocean</strong> - Around Antarctica</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>⛰️ World's Major Mountains</h3>
+                        <ul>
+                            <li><strong>Mount Everest</strong> - Tallest mountain in the world (Himalayas, Asia)</li>
+                            <li><strong>K2</strong> - Second tallest (Himalayas, Asia)</li>
+                            <li><strong>Kilimanjaro</strong> - Tallest in Africa</li>
+                            <li><strong>Denali (Mt. McKinley)</strong> - Tallest in North America</li>
+                            <li><strong>Andes Mountains</strong> - Longest mountain range (South America)</li>
+                            <li><strong>Himalayas</strong> - Highest mountain range (Asia)</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🏜️ Major Deserts</h3>
+                        <ul>
+                            <li><strong>Sahara Desert</strong> - LARGEST hot desert (North Africa)</li>
+                            <li><strong>Arabian Desert</strong> - Middle East</li>
+                            <li><strong>Gobi Desert</strong> - Central Asia</li>
+                            <li><strong>Kalahari Desert</strong> - Southern Africa</li>
+                            <li><strong>Antarctic Desert</strong> - Largest cold desert (Antarctica)</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🏞️ Major Rivers</h3>
+                        <ul>
+                            <li><strong>Nile River</strong> - LONGEST river in the world (Africa - 6,650 km)</li>
+                            <li><strong>Amazon River</strong> - Second longest, LARGEST by water volume (South America)</li>
+                            <li><strong>Yangtze River</strong> - Longest river in Asia (China)</li>
+                            <li><strong>Mississippi River</strong> - Major river in North America</li>
+                            <li><strong>Danube River</strong> - Major river in Europe</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🗺️ Types of Maps</h3>
+                        <ul>
+                            <li><strong>Political Map</strong> - Shows countries, borders, capitals, cities (for the quiz!)</li>
+                            <li><strong>Physical Map</strong> - Shows landforms: mountains, rivers, deserts, elevation</li>
+                            <li><strong>Climate Map</strong> - Shows weather patterns and climate zones</li>
+                            <li><strong>Road Map</strong> - Shows roads, highways, routes</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes" style="background: linear-gradient(135deg, #FFE5EC, white);">
+                        <h3>⭐ Quick Facts to Remember!</h3>
+                        <ul>
+                            <li><strong>Largest continent:</strong> Asia</li>
+                            <li><strong>Smallest continent:</strong> Australia</li>
+                            <li><strong>Largest ocean:</strong> Pacific</li>
+                            <li><strong>Smallest ocean:</strong> Arctic</li>
+                            <li><strong>Tallest mountain:</strong> Mount Everest</li>
+                            <li><strong>Longest river:</strong> Nile</li>
+                            <li><strong>Largest desert:</strong> Sahara (hot) / Antarctic (cold)</li>
+                            <li><strong>Total continents:</strong> 7</li>
+                            <li><strong>Total oceans:</strong> 5</li>
+                        </ul>
+                    </div>
+                `,
+                math: `
+                    <h2 style="color: var(--secondary); margin-bottom: 25px; font-size: 1.9em; text-align: center;">➕ Math: Algebra Study Guide</h2>
+                    
+                    <div class="study-notes">
+                        <h3>📐 What is Algebra?</h3>
+                        <ul>
+                            <li><strong>Algebra</strong> is the use of letters or symbols to represent numerical values</li>
+                            <li>Example: Instead of "some number + 2", we write <strong>x + 2</strong></li>
+                            <li>Letters like x, y, a, b, c are called <strong>variables</strong></li>
+                            <li>Variables represent unknown numbers we need to find</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🔢 Expression vs Equation</h3>
+                        <ul>
+                            <li><strong>Expression:</strong> Does NOT have an equal sign</li>
+                            <li>• Example: 2x + 3, or 5y - 7, or a + b</li>
+                            <li>• Just shows a mathematical phrase</li>
+                            <li><strong>Equation:</strong> HAS an equal sign and asks for a solution</li>
+                            <li>• Example: 2x + 2 = 11, or 5y = 10</li>
+                            <li>• We solve equations to find the value of the variable</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>✏️ Solving Equations - Step by Step</h3>
+                        <ul>
+                            <li><strong>Goal:</strong> Get the variable by itself on one side</li>
+                            <li><strong>Example 1:</strong> Solve 2x + 7 = 11</li>
+                            <li>• Step 1: Subtract 7 from both sides → 2x = 4</li>
+                            <li>• Step 2: Divide both sides by 2 → x = 2</li>
+                            <li><strong>Example 2:</strong> Solve 5y = 10</li>
+                            <li>• Divide both sides by 5 → y = 2</li>
+                            <li><strong>Example 3:</strong> Solve c + 4 = 11</li>
+                            <li>• Subtract 4 from both sides → c = 7</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>🔄 Substitution</h3>
+                        <ul>
+                            <li><strong>Substitution</strong> means replacing variables with their values</li>
+                            <li><strong>Example:</strong> If a = 7 and b = 10, find 4(a + b)</li>
+                            <li>• Step 1: Replace a and b → 4(7 + 10)</li>
+                            <li>• Step 2: Add inside parentheses → 4(17)</li>
+                            <li>• Step 3: Multiply → 68</li>
+                            <li><strong>Another example:</strong> If x = 3, what is 2x + 4?</li>
+                            <li>• Replace x with 3 → 2(3) + 4 = 6 + 4 = 10</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>⚖️ Properties for Solving Equations</h3>
+                        <ul>
+                            <li><strong>Addition Property:</strong> Add the same number to both sides</li>
+                            <li><strong>Subtraction Property:</strong> Subtract the same number from both sides</li>
+                            <li><strong>Multiplication Property:</strong> Multiply both sides by same number</li>
+                            <li><strong>Division Property:</strong> Divide both sides by same number</li>
+                            <li><em>Whatever you do to one side, do to the other!</em></li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes">
+                        <h3>📝 Practice Problems Reminders</h3>
+                        <ul>
+                            <li>2x = 6 → <strong>x = 3</strong> (divide both sides by 2)</li>
+                            <li>c + 4 = 11 → <strong>c = 7</strong> (subtract 4 from both sides)</li>
+                            <li>5y = 10 → <strong>y = 2</strong> (divide both sides by 5)</li>
+                            <li>4b = 40 → <strong>b = 10</strong> (divide both sides by 4)</li>
+                            <li>3e = 45 → <strong>e = 15</strong> (divide both sides by 3)</li>
+                            <li>9 + c = 31 → <strong>c = 22</strong> (subtract 9 from both sides)</li>
+                        </ul>
+                    </div>
+
+                    <div class="study-notes" style="background: linear-gradient(135deg, #E8F4F8, white);">
+                        <h3>💡 Key Reminders!</h3>
+                        <ul>
+                            <li><strong>Expression</strong> = NO equal sign</li>
+                            <li><strong>Equation</strong> = HAS equal sign</li>
+                            <li><strong>Variable</strong> = Letter representing unknown number</li>
+                            <li>To solve: Get variable alone using opposite operations</li>
+                            <li>Check your answer by substituting back into original equation!</li>
+                        </ul>
+                    </div>
+                `
+            };
+
+            return notes[subject] || '<p>Study notes not available for this subject.</p>';
+        }
+    </script>
+</body>
+</html>
